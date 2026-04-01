@@ -1,0 +1,456 @@
+<link rel="stylesheet" href="style.css">
+<style>
+    .accordion-body {
+        color: #fff!important;
+    }
+    .accordion-flush .accordion-item .accordion-button {
+        background-color: #00000000!important;
+    }
+    .accordion-flush .accordion-item:first-child {
+        background-color: #00000000!important;
+    }
+    .airchitect .accordion-header {
+        background-color: #00000000!important;
+    }
+    .accordion-flush .accordion-item {
+        background-color: #00000000!important;
+    }
+
+
+    .accordion-flush .accordion-item .accordion-button {
+        border-radius: 0;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #FFFFFF !important;
+        font-weight: bold;
+    }
+    .accordion-item {
+
+        border-bottom: 1px solid rgb(255 255 255 / 13%)!important;
+    }
+    .accordion-button::after {
+        flex-shrink: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-left: auto;
+        content: "";
+        background-image: url(/resources/4616/plus.png);
+        background-repeat: no-repeat;
+        background-size: 1.25rem;
+        transition: transform 0.2s ease-in-out;
+        filter: brightness(0) invert(1);
+    }
+    /* SIBLING FADE: fade out siblings around a hovered item */
+
+    .sibling-fade {
+        visibility: hidden;
+    }
+    /* Prevents :hover from triggering in the gaps between items */
+
+    .sibling-fade > * {
+        visibility: visible;
+    }
+    /* Brings the child items back in, even though the parent is `hidden` */
+
+    .sibling-fade > * {
+        transition: opacity 150ms linear 100ms, transform 150ms ease-in-out 100ms;
+    }
+    /* Makes the fades smooth with a slight delay to prevent jumps as the mouse moves between items */
+
+    .sibling-fade:hover > * {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+    /* Fade out all items when the parent is hovered */
+
+    .sibling-fade > *:hover {
+        opacity: 1;
+        transform: scale(1);
+        transition-delay: 0ms, 0ms;
+    }
+    /* Fade in the currently hovered item */
+
+
+
+
+
+
+
+    /* Presentational Styles */
+    html {
+
+        height: 100%;
+    }
+
+
+    .sibling-fade {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sibling-fade > * {
+        background: white;
+
+        flex: auto;
+
+
+
+    }
+    #i7jal {
+        width: auto;
+        height: 400px!important;
+    }
+    #iml3 {
+        width: auto;
+        height: 332px!important;
+    }
+
+
+    @media (max-width: 520px) {
+        .magic-btn {
+            font-size: 14px!important;
+            padding: 12px 20px 12px 20px !important;
+        }
+    }
+
+    .table-simple {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table-simple th,
+    .table-simple td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e5e5;
+        text-align: left;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 576px) {
+
+        .table-simple thead {
+            display: none;
+            /* on masque la ligne des titres */
+        }
+
+        .table-simple,
+        .table-simple tbody,
+        .table-simple tr,
+        .table-simple td {
+            display: block;
+            width: 100%;
+        }
+
+        .table-simple tr {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .table-simple td {
+            border: none;
+            padding: 8px 0;
+        }
+
+        /* On recrée les titres automatiquement */
+        .table-simple td:nth-child(1)::before {
+            content: "Projet de financement";
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .table-simple td:nth-child(2)::before {
+            content: "Rôle d’Indigo Wealth Management";
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .table-simple td:nth-child(3)::before {
+            content: "Avantage";
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+    }
+
+
+
+    .hvr-grow {
+        display: inline-block;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s ease;
+        will-change: transform;
+    }
+
+    .hvr-grow:hover {
+        transform: scale(1.08);
+
+    }
+    .value-card img {
+        transition: 0.4s ease;
+    }
+
+    .value-card:hover img {
+        filter: brightness(0) invert(1);
+    }
+
+    .trapeze {
+        width: 300px;
+        height: 245;
+        background: #1e90ff;
+
+        padding: 20px;
+        clip-path: polygon(0% 0%, 70% 0%, 100% 100%, 0% 100%);
+    }
+
+    .trapeze-2 {
+        width: 300px;
+        height: 245;
+        background: #1e90ff;
+        padding: 20px;
+        clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    .trapeze-3 {
+        width: 300px;
+        height: 245;
+        background: #1e90ff;
+        padding: 20px;
+        clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    footer {
+        padding-top: 0px!important;
+    }
+    body #content {
+        overflow: hidden;
+    }
+
+    .top-left {
+        border-top-left-radius: 50px!important;
+    }
+
+    .top20 {
+        border-top-left-radius: 20px !important;
+    }
+
+    .top-right {
+        border-top-right-radius: 20px !important;
+    }
+
+    .right {
+        border-top-right-radius: 30px!important;
+        border-bottom-right-radius: 30px!important;
+    }
+
+    .left {
+        border-top-left-radius: 30px!important;
+        border-bottom-left-radius: 30px!important;
+    }
+
+    .top {
+        border-top-left-radius: 30px!important;
+        border-top-right-radius: 30px!important;
+    }
+
+
+    .curved-triangle {
+        width: 29px;
+        height: 18px;
+        position: absolute;
+        overflow: hidden;
+        margin: 0;
+        background-image: radial-gradient(circle at 0% 0, transparent 0%, transparent 50px, #fffdf9 20px);
+    }
+    .curved-triangle2 {
+        width: 21px;
+        height: 26px;
+        position: absolute;
+        overflow: hidden;
+        margin: 0;
+        background-image: radial-gradient(circle at 0% 0, transparent 0%, transparent 50px, #fffdf9 20px);
+    }
+
+    .curved-triangle3 {
+        width: 29px;
+        height: 18px;
+        position: absolute;
+        overflow: hidden;
+        margin: 0;
+        background-image: radial-gradient(circle at 0% 0, transparent 0%, transparent 19px, #fffdf9 20px);
+    }
+    .curved-triangle4 {
+        width: 21px;
+        height: 26px;
+        position: absolute;
+        overflow: hidden;
+        margin: 0;
+        background-image: radial-gradient(circle at 0% 0, transparent 0%, transparent 19px, #fffdf9 20px);
+    }
+
+    .curved-triangle5 {
+        width: 29px;
+        height: 18px;
+        position: absolute;
+        overflow: hidden;
+        margin: 0;
+        background-image: radial-gradient(circle at 120% 0, transparent 0%, transparent 19px, #fffdf9 20px);
+    }
+
+    .curved-triangle6 {
+        width: 21px;
+        height: 26px;
+        position: absolute;
+        overflow: hidden;
+        margin: 0;
+        background-image: radial-gradient(circle at 110% 0, transparent 0%, transparent 19px, #fffdf9 20px);
+    }
+
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+
+
+
+
+    .logos-marquee {
+        width: 100%;
+        overflow: hidden;
+        background: #f8f8f8;
+        padding: 30px 0;
+    }
+
+    .logos-track {
+        display: flex;
+        width: max-content;
+        align-items: center;
+        gap: 70px;
+        animation: scroll-logos 45s linear infinite;
+        will-change: transform;
+    }
+
+    .logo {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .logo img {
+        height: 55px;
+        width: auto;
+        object-fit: contain;
+        filter: grayscale(100%);
+        opacity: 0.75;
+        transition: 0.3s ease;
+    }
+
+    .logo img:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+    }
+    @keyframes scroll-logos {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+
+
+
+
+    .table-simple {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+    }
+
+    .table-simple thead {
+        background-color: #030333;
+    }
+
+
+    .table-simple th {
+        text-align: left;
+        padding: 12px 14px;
+        font-weight: 600;
+        border-bottom: 0px solid #ddd;
+    }
+
+    .table-simple td {
+        padding: 30px 20px;
+        border-bottom: 1px solid #e5e5e5;
+        vertical-align: top;
+    }
+
+    .table-simple tbody tr:hover {
+        background-color: #fafafa;
+    }
+
+
+    /*------------------------------*/
+
+:root {
+        --purple: #3066f0;
+        --turquoise: #a1bafa;
+        --yellow: #050f94;
+    }
+
+    /* styling */
+    .magic-btn {
+        display: grid;
+        grid-template-areas: "center";
+        place-items: center;
+
+        border: none;
+        border-radius: 50px;
+        background-color: #050f94;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        z-index: 1;
+
+        transition: transform 0.5s;
+    }
+
+    /* hover bouton */
+
+
+    /* spans */
+    .magic-btn > span {
+        grid-area: center;
+
+    }
+
+    /* premier texte */
+    .magic-btn:hover > span:first-child {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    /* second texte */
+    .magic-btn > span:last-child {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    .magic-btn:hover > span:last-child {
+        transform: translateY(0%);
+        opacity: 1;
+    }
+
+
+
+
+
+</style>
